@@ -7,8 +7,8 @@ from schemas.sos import SOSPayload
 
 router = APIRouter()
 
-@limiter.limit("2/minute")
 @router.post("/sos")
+@limiter.limit("2/minute")
 async def sos_handler(
     request: Request,                 # 🔥 REQUIRED for slowapi
     payload: SOSPayload,
